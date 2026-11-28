@@ -4,6 +4,7 @@ import { Router, RouterOutlet } from '@angular/router';
 
 import { AuthService } from './auth/auth.service';
 import { NotificacaoService } from './shared/notificacao/notificacao.service';
+import { TelaCarregando } from './shared/carregando/tela-carregando';
 import { AvisoDemonstracao } from './shared/demonstracao/aviso-demonstracao';
 import { AvisoServidor } from './shared/espera/aviso-servidor';
 import { Rodape } from './shared/rodape/rodape';
@@ -12,7 +13,7 @@ import { ShellComponent } from './shared/shell/shell.component';
 
 @Component({
   selector: 'app-root',
-  imports: [ShellComponent, RouterOutlet, AsyncPipe, Rodape, AvisoDemonstracao, AvisoServidor],
+  imports: [ShellComponent, RouterOutlet, AsyncPipe, Rodape, AvisoDemonstracao, AvisoServidor, TelaCarregando],
   template: `
     @if (accessToken$ | async; as accessToken) {
       <app-shell
@@ -32,6 +33,7 @@ import { ShellComponent } from './shared/shell/shell.component';
       <app-rodape />
     }
 
+    <app-tela-carregando />
     <app-aviso-servidor />
   `,
 })

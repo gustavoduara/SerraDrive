@@ -11,10 +11,25 @@
   <link rel="icon" type="image/png" sizes="256x256" href="favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    .abrindo { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .abrindo-selo { position: relative; display: flex; align-items: center; justify-content: center; width: 148px; height: 148px; border-radius: 50%; background: #1f3d2b; }
+    .abrindo-anel { position: absolute; inset: -9px; border: 5px solid rgb(31 61 43 / 0.18); border-top-color: #f47b20; border-right-color: #f47b20; border-radius: 50%; animation: abrindo-girar 0.9s linear infinite; }
+    @keyframes abrindo-girar { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .abrindo-anel { animation: none; } }
+  </style>
 </head>
 
 <body>
-  <app-root></app-root>
+  <app-root>
+    <!-- Mostrado enquanto o sistema ainda está baixando; o Angular troca por ele mesmo ao abrir. -->
+    <div class="abrindo" role="status" aria-label="Carregando o SerraDrive">
+      <div class="abrindo-selo">
+        <span class="abrindo-anel" aria-hidden="true"></span>
+        <img src="img/serradrive-emblema.png" alt="" width="104" height="56" />
+      </div>
+    </div>
+  </app-root>
 </body>
 
 </html>
